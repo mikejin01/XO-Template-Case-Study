@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, Star, Target, Lightbulb, Rocket, CheckCircle2 } from 'lucide-react';
+import { Sparkles, Star, Target, Lightbulb, Rocket, CheckCircle2, TrendingUp } from 'lucide-react';
 import { CaseStudyData } from '../types';
 
 interface CaseStudyTemplateProps {
@@ -26,9 +26,9 @@ const FloatingStar = ({ className, delay = 0 }: { className: string, delay?: num
 );
 
 export default function CaseStudyTemplate({ data }: CaseStudyTemplateProps) {
-  // Split title to highlight the last word or key phrase in cursive
+  // Split title to highlight the last phrase in cursive
   const titleWords = data.hero.title.split(' ');
-  const lastWord = titleWords.pop();
+  const lastPhrase = titleWords.splice(-3).join(' ');
   const restOfTitle = titleWords.join(' ');
 
   return (
@@ -59,7 +59,7 @@ export default function CaseStudyTemplate({ data }: CaseStudyTemplateProps) {
                 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight"
               >
                 {restOfTitle} <br/>
-                <span className="font-cursive text-brand-blue text-5xl md:text-7xl ml-2">{lastWord}</span>
+                <span className="font-cursive text-brand-blue text-5xl md:text-7xl">{lastPhrase}</span>
               </motion.h1>
               
               <motion.p 
@@ -91,12 +91,56 @@ export default function CaseStudyTemplate({ data }: CaseStudyTemplateProps) {
             >
               <div className="relative w-full aspect-square max-w-md mx-auto">
                 <div className="absolute inset-0 bg-brand-yellow/20 rounded-full blur-3xl"></div>
-                <img 
-                  src={data.hero.imageUrl} 
-                  alt="Hero Illustration" 
-                  className="relative z-10 w-full h-full object-cover rounded-[3rem] shadow-2xl border-4 border-white rotate-3"
-                  referrerPolicy="no-referrer"
-                />
+                
+                {/* Animated Chart replacing static image */}
+                <div className="relative z-10 w-full aspect-square bg-slate-50 rounded-[3rem] shadow-2xl border-4 border-white rotate-3 p-6 md:p-8 flex flex-col justify-between overflow-visible">
+                  {/* Header */}
+                  <div className="flex justify-between items-start mb-6">
+                    <div>
+                      <div className="h-4 w-24 bg-slate-200 rounded-full mb-3"></div>
+                      <div className="h-3 w-16 bg-slate-200 rounded-full"></div>
+                    </div>
+                    <div className="h-10 w-10 rounded-full bg-brand-yellow/20 flex items-center justify-center">
+                      <TrendingUp className="w-5 h-5 text-brand-yellow" />
+                    </div>
+                  </div>
+                  
+                  {/* Chart Area */}
+                  <div className="flex-1 flex items-end justify-between gap-2 md:gap-3 mt-4 relative">
+                    {/* Grid lines */}
+                    <div className="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+                      {[1,2,3,4].map(i => <div key={i} className="w-full h-px bg-slate-900"></div>)}
+                    </div>
+                    
+                    {[30, 45, 40, 60, 55, 80, 100].map((height, i) => (
+                      <div key={i} className="w-full h-full bg-slate-100 rounded-t-md relative group flex items-end">
+                        <motion.div 
+                          initial={{ height: 0 }}
+                          animate={{ height: `${height}%` }}
+                          transition={{ duration: 1.5, delay: 0.5 + i * 0.1, type: "spring", bounce: 0.4 }}
+                          className={`w-full rounded-t-md ${i === 6 ? 'bg-brand-yellow' : 'bg-brand-blue'}`}
+                        ></motion.div>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {/* Floating Badge */}
+                  <motion.div 
+                    initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{ delay: 1.8, type: "spring" }}
+                    className="absolute top-1/3 -right-8 md:-right-12 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-4 z-20"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
+                      <TrendingUp className="w-6 h-6 text-green-600" />
+                    </div>
+                    <div>
+                      <div className="text-xl font-bold text-slate-900">+45%</div>
+                      <div className="text-sm text-slate-500 font-medium">Revenue</div>
+                    </div>
+                  </motion.div>
+                </div>
+
                 <FloatingStar className="-top-8 -left-8 w-12 h-12" delay={0} />
                 <FloatingStar className="bottom-12 -right-8 w-8 h-8" delay={1} />
                 <FloatingStar className="-bottom-4 left-12 w-10 h-10" delay={2} />
