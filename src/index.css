@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-cursive: 'Caveat', cursive;
+  
+  --color-brand-blue: #0A1638;
+  --color-brand-blue-light: #1A2B5E;
+  --color-brand-yellow: #FFD166;
+  --color-brand-yellow-hover: #F4C042;
+}
+
+body {
+  background-color: var(--color-brand-blue);
+  color: white;
+}
